@@ -1,0 +1,12 @@
+# Ignore secrets, local data, runtime artifacts, and build junk
+.env
+.env.*
+*token*
+*.zip
+*.log
+node_modules/
+.vercel/
+.wrangler/
+.playwright-cli/
+sai-chhaya-data/
+scratch/

@@ -1,0 +1,12 @@
+{
+  "name": "sai-chhaya-3d-experience",
+  "version": "2.0.0",
+  "description": "Sai Chhaya Photography (Pramod Jadhav Photography) 3D Aqua Glass Luxury Portfolio & Booking Experience",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
