@@ -329,7 +329,7 @@
     mouse.x += (mouse.targetX - mouse.x) * 0.055;
     mouse.y += (mouse.targetY - mouse.y) * 0.055;
     smoothScroll += (scrollY - smoothScroll) * 0.09;
-    smoothProgress += (scrollProgress - smoothProgress) * 0.075;
+    smoothProgress += (scrollProgress - smoothProgress) * 0.115;
     const velocity = scrollY - smoothScroll;
 
     if (causticUniforms) {

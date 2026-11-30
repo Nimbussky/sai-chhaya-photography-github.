@@ -38,14 +38,14 @@
 
   // 8-Beat Continuous Scroll Choreography matching layout pockets
   const KEYFRAMES = [
-    { p: 0.00, x:  0.00, y:  0.48, z:  0.00, rx:  0.05, ry:  0.00, scale: 0.96, opacity: 0.96 },
-    { p: 0.11, x:  1.75, y:  0.08, z: -1.10, rx:  0.18, ry:  0.55, scale: 0.76, opacity: 0.56 },
-    { p: 0.25, x:  2.15, y: -0.05, z: -1.15, rx:  0.22, ry:  0.95, scale: 0.70, opacity: 0.44 },
-    { p: 0.42, x: -2.15, y:  0.10, z: -1.10, rx: -0.15, ry: -0.85, scale: 0.72, opacity: 0.44 },
-    { p: 0.59, x:  1.85, y:  0.24, z: -1.30, rx:  0.16, ry:  0.65, scale: 0.70, opacity: 0.40 },
-    { p: 0.76, x:  0.00, y:  0.34, z: -1.85, rx:  0.24, ry:  0.00, scale: 0.84, opacity: 0.34 },
-    { p: 0.91, x: -1.85, y:  0.15, z: -1.15, rx: -0.12, ry: -0.60, scale: 0.74, opacity: 0.48 },
-    { p: 1.00, x:  0.00, y:  0.35, z: -1.60, rx:  0.05, ry:  0.00, scale: 0.68, opacity: 0.30 }
+    { p: 0.00, x:  0.00, y:  0.55, z:  0.00, rx:  0.05, ry:  0.00, scale: 0.94, opacity: 0.98 },
+    { p: 0.11, x:  1.75, y:  0.08, z: -1.10, rx:  0.18, ry:  0.55, scale: 0.78, opacity: 0.76 },
+    { p: 0.25, x:  2.15, y: -0.05, z: -1.15, rx:  0.22, ry:  0.95, scale: 0.72, opacity: 0.64 },
+    { p: 0.42, x: -2.15, y:  0.10, z: -1.10, rx: -0.15, ry: -0.85, scale: 0.74, opacity: 0.64 },
+    { p: 0.59, x:  1.85, y:  0.24, z: -1.30, rx:  0.16, ry:  0.65, scale: 0.72, opacity: 0.60 },
+    { p: 0.76, x:  0.00, y:  0.34, z: -1.85, rx:  0.24, ry:  0.00, scale: 0.85, opacity: 0.52 },
+    { p: 0.91, x: -1.85, y:  0.15, z: -1.15, rx: -0.12, ry: -0.60, scale: 0.76, opacity: 0.66 },
+    { p: 1.00, x:  0.00, y:  0.35, z: -1.60, rx:  0.05, ry:  0.00, scale: 0.70, opacity: 0.46 }
   ];
 
   function easeInOutCubic(t) {
@@ -383,7 +383,7 @@
 
     mouse.x += (mouse.targetX - mouse.x) * 0.055;
     mouse.y += (mouse.targetY - mouse.y) * 0.055;
-    smoothProgress += (scrollProgress - smoothProgress) * 0.075;
+    smoothProgress += (scrollProgress - smoothProgress) * 0.115;
 
     if (causticUniforms) {
       causticUniforms.uTime.value = elapsedTime;
