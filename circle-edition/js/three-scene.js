@@ -1,7 +1,7 @@
 /**
  * Sai Chhaya Photography — 3D WebGL Liquid Aqua Glass Circle & Prism Stage
- * Sculpted physical glass torus ring, faceted diamond inner prism, brushed titanium halo,
- * custom Fresnel studio reflections, and GLSL luminous aqua caustics.
+ * Features continuous 8-beat EaseInOutCubic spatial scroll choreography across the full page,
+ * sculpted liquid aqua crystal torus ring, faceted inner prism, titanium halo, and GLSL caustics.
  */
 
 (function () {
@@ -14,6 +14,7 @@
   let mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
   let scrollY = 0;
   let scrollProgress = 0;
+  let smoothProgress = 0;
   let rafId = null;
   let baseAquaIntensity = 1.0;
   let pulseTimer = null;
@@ -34,6 +35,47 @@
     metalness: 0.1,
     autoRotateSpeed: 0.0055
   };
+
+  // 8-Beat Continuous Scroll Choreography matching layout pockets
+  const KEYFRAMES = [
+    { p: 0.00, x:  0.00, y:  0.48, z:  0.00, rx:  0.05, ry:  0.00, scale: 0.96, opacity: 0.96 },
+    { p: 0.11, x:  1.75, y:  0.08, z: -1.10, rx:  0.18, ry:  0.55, scale: 0.76, opacity: 0.56 },
+    { p: 0.25, x:  2.15, y: -0.05, z: -1.15, rx:  0.22, ry:  0.95, scale: 0.70, opacity: 0.44 },
+    { p: 0.42, x: -2.15, y:  0.10, z: -1.10, rx: -0.15, ry: -0.85, scale: 0.72, opacity: 0.44 },
+    { p: 0.59, x:  1.85, y:  0.24, z: -1.30, rx:  0.16, ry:  0.65, scale: 0.70, opacity: 0.40 },
+    { p: 0.76, x:  0.00, y:  0.34, z: -1.85, rx:  0.24, ry:  0.00, scale: 0.84, opacity: 0.34 },
+    { p: 0.91, x: -1.85, y:  0.15, z: -1.15, rx: -0.12, ry: -0.60, scale: 0.74, opacity: 0.48 },
+    { p: 1.00, x:  0.00, y:  0.35, z: -1.60, rx:  0.05, ry:  0.00, scale: 0.68, opacity: 0.30 }
+  ];
+
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function sampleKeyframes(progress) {
+    if (progress <= KEYFRAMES[0].p) return KEYFRAMES[0];
+    const last = KEYFRAMES[KEYFRAMES.length - 1];
+    if (progress >= last.p) return last;
+
+    for (let i = 0; i < KEYFRAMES.length - 1; i++) {
+      const a = KEYFRAMES[i];
+      const b = KEYFRAMES[i + 1];
+      if (progress >= a.p && progress <= b.p) {
+        const localT = (progress - a.p) / Math.max(0.0001, b.p - a.p);
+        const e = easeInOutCubic(localT);
+        return {
+          x: a.x + (b.x - a.x) * e,
+          y: a.y + (b.y - a.y) * e,
+          z: a.z + (b.z - a.z) * e,
+          rx: a.rx + (b.rx - a.rx) * e,
+          ry: a.ry + (b.ry - a.ry) * e,
+          scale: a.scale + (b.scale - a.scale) * e,
+          opacity: a.opacity + (b.opacity - a.opacity) * e
+        };
+      }
+    }
+    return last;
+  }
 
   function buildStudioEnvMap(webglRenderer) {
     try {
@@ -93,7 +135,7 @@
     if (envTexture) scene.environment = envTexture;
 
     camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(0, 0, 7.6);
+    camera.position.set(0, 0, window.innerWidth < 768 ? 8.8 : 7.6);
 
     clock = new THREE.Clock();
 
@@ -111,6 +153,7 @@
     bindEvents();
 
     if (prefersReducedMotion) {
+      applyPose(KEYFRAMES[0], 0);
       renderer.render(scene, camera);
     } else {
       startLoop();
@@ -160,7 +203,7 @@
         void main() {
           vec2 uv = vUv - 0.5;
           uv.x *= 1.6;
-          float t = uTime * 0.35 + uScroll * 1.4;
+          float t = uTime * 0.35 + uScroll * 2.4;
 
           float w1 = sin(uv.x * 3.4 + t + uMouse.x * 0.8) * cos(uv.y * 2.8 - t * 0.8);
           float w2 = sin((uv.x + uv.y) * 4.4 - t * 1.1 + uMouse.y * 0.6);
@@ -179,7 +222,7 @@
     });
 
     causticPlane = new THREE.Mesh(new THREE.PlaneGeometry(22, 14), mat);
-    causticPlane.position.z = -3.0;
+    causticPlane.position.z = -3.4;
     scene.add(causticPlane);
   }
 
@@ -187,7 +230,6 @@
     glassGroup = new THREE.Group();
     glassGroup.name = 'glassGroup';
 
-    // 1. Sculpted Liquid Aqua Crystal Circle (Torus)
     const torusGeo = new THREE.TorusGeometry(1.92, 0.42, 64, 140);
     const torusMat = new THREE.MeshPhysicalMaterial({
       color: 0xdcf4ff,
@@ -195,7 +237,7 @@
       emissiveIntensity: 0.42,
       transmission: glassConfig.transmission,
       opacity: glassConfig.opacity,
-      transparent: glassConfig.transparent,
+      transparent: true,
       roughness: glassConfig.roughness,
       ior: glassConfig.ior,
       thickness: glassConfig.thickness,
@@ -211,7 +253,6 @@
     glassTorus = new THREE.Mesh(torusGeo, torusMat);
     glassGroup.add(glassTorus);
 
-    // 2. Inner Faceted Aqua Prism Core
     const prismGeo = new THREE.IcosahedronGeometry(0.82, 1);
     const prismMat = new THREE.MeshPhysicalMaterial({
       color: 0xbae6fd,
@@ -232,19 +273,19 @@
     innerPrism = new THREE.Mesh(prismGeo, prismMat);
     glassGroup.add(innerPrism);
 
-    // Subtle faceted wireframe glint over inner prism
     const prismWire = new THREE.Mesh(
       new THREE.IcosahedronGeometry(0.835, 1),
       new THREE.MeshBasicMaterial({ color: 0xbae6fd, wireframe: true, transparent: true, opacity: 0.16 })
     );
     innerPrism.add(prismWire);
 
-    // 3. Orbiting Brushed Titanium Halo Bezel
     const ringGeo = new THREE.TorusGeometry(2.62, 0.022, 16, 140);
     const ringMat = new THREE.MeshStandardMaterial({
       color: 0x94a3b8,
       metalness: 0.92,
-      roughness: 0.18
+      roughness: 0.18,
+      transparent: true,
+      opacity: 0.95
     });
     outerRing = new THREE.Mesh(ringGeo, ringMat);
     outerRing.rotation.x = Math.PI / 3;
@@ -279,6 +320,7 @@
     window.addEventListener('resize', () => {
       if (!camera || !renderer) return;
       camera.aspect = window.innerWidth / window.innerHeight;
+      camera.position.z = window.innerWidth < 768 ? 8.8 : 7.6;
       camera.updateProjectionMatrix();
       const maxDpr = window.innerWidth < 768 ? 1 : 1.5;
       renderer.setSize(window.innerWidth, window.innerHeight);
@@ -314,19 +356,39 @@
     animate();
   }
 
+  function applyPose(pose, elapsedTime) {
+    if (!glassGroup) return;
+    const xScale = window.innerWidth < 768 ? 0.34 : 1.0;
+
+    glassGroup.position.x = pose.x * xScale + Math.cos(elapsedTime * 0.6) * 0.07 + mouse.x * 0.16;
+    glassGroup.position.y = pose.y + Math.sin(elapsedTime * 0.8) * 0.1 + mouse.y * 0.1;
+    glassGroup.position.z = pose.z;
+
+    glassGroup.rotation.y = pose.ry + mouse.x * 0.38;
+    glassGroup.rotation.x = pose.rx - mouse.y * 0.28;
+    glassGroup.scale.setScalar(pose.scale);
+
+    if (glassTorus && glassTorus.material) glassTorus.material.opacity = pose.opacity;
+    if (innerPrism && innerPrism.material) innerPrism.material.opacity = pose.opacity;
+    if (outerRing && outerRing.material) outerRing.material.opacity = pose.opacity;
+  }
+
   function animate() {
     rafId = requestAnimationFrame(animate);
-    if (scrollProgress > 0.48) return;
-
     const elapsedTime = clock.getElapsedTime();
 
-    mouse.x += (mouse.targetX - mouse.x) * 0.05;
-    mouse.y += (mouse.targetY - mouse.y) * 0.05;
+    scrollY = window.scrollY || window.pageYOffset || 0;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    scrollProgress = Math.min(1, Math.max(0, scrollY / maxScroll));
+
+    mouse.x += (mouse.targetX - mouse.x) * 0.055;
+    mouse.y += (mouse.targetY - mouse.y) * 0.055;
+    smoothProgress += (scrollProgress - smoothProgress) * 0.075;
 
     if (causticUniforms) {
       causticUniforms.uTime.value = elapsedTime;
       causticUniforms.uMouse.value.set(mouse.x, mouse.y);
-      causticUniforms.uScroll.value = scrollProgress;
+      causticUniforms.uScroll.value = smoothProgress;
     }
 
     if (glassGroup) {
@@ -337,14 +399,10 @@
       innerPrism.rotation.y -= glassConfig.autoRotateSpeed * 1.45;
 
       outerRing.rotation.z += glassConfig.autoRotateSpeed * 0.6;
-
-      glassGroup.rotation.y = mouse.x * 0.42 + scrollProgress * 0.6;
-      glassGroup.rotation.x = -mouse.y * 0.32 + scrollProgress * 0.25;
-
-      glassGroup.position.y = Math.sin(elapsedTime * 0.8) * 0.14 - scrollProgress * 0.9;
-      glassGroup.position.x = Math.cos(elapsedTime * 0.6) * 0.08 + mouse.x * 0.2;
-      glassGroup.scale.setScalar(Math.max(0.68, 1 - scrollProgress * 0.28));
     }
+
+    const pose = sampleKeyframes(smoothProgress);
+    applyPose(pose, elapsedTime);
 
     if (pointLight1 && pointLight2) {
       pointLight1.position.x = 4 + Math.sin(elapsedTime * 1.2) * 2 + mouse.x * 2;
@@ -353,14 +411,15 @@
     }
 
     if (particleSystem) {
-      particleSystem.rotation.y = elapsedTime * 0.02 + mouse.x * 0.08;
-      particleSystem.rotation.x = elapsedTime * 0.015 - mouse.y * 0.06;
+      particleSystem.rotation.y = elapsedTime * 0.02 + mouse.x * 0.08 + smoothProgress * 0.5;
+      particleSystem.rotation.x = elapsedTime * 0.015 - mouse.y * 0.06 + smoothProgress * 0.25;
     }
 
     renderer.render(scene, camera);
   }
 
   window.SaiChhaya3D = {
+    getPoseProgress: () => smoothProgress,
     setAquaIntensity: function (val) {
       baseAquaIntensity = parseFloat(val) || 1.0;
       if (pointLight1 && !pulseTimer) {
