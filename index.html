@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sai Chhaya Photography | Pramod Jadhav • @saichhayaphotography</title>
+  <meta name="description" content="Sai Chhaya Photography (Pramod Jadhav Photography) — Wedding, Pre-Wedding, Birthdays & Outdoor Shoots across Goregaon, Panvel, and Alibag. Call +91 92732 32425." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <!-- Non-blocking Google Fonts (never blocks First Contentful Paint) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" /></noscript>
+
+  <!-- Compiled Static Tailwind CSS (Zero JIT / Zero Render-Block) -->
+  <link rel="stylesheet" href="css/tailwind-compiled.css" />
+
+  <!-- Apple Matte Black & Liquid Aqua Glass Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Core Scripts (Deferred / Non-blocking) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
+</head>
+<body class="selection:bg-sky-200/20 selection:text-sky-100">
+
+  <!-- Tactile Matte Obsidian Backdrop + Subtle Grain (Disabled on Mobile) -->
+  <div class="matte-coating-backdrop"></div>
+  <div class="matte-grain-overlay"></div>
+
+  <!-- Top Scroll Progress Hairline -->
+  <div class="global-scroll-progress"></div>
+
+  <!-- WebGL 3D Photorealistic Cinema Camera & Liquid Caustic Field -->
+  <div id="webgl-canvas-container"></div>
+
+  <!-- Desktop Fluid Glass Pointer -->
+  <div class="custom-fluid-cursor"></div>
+  <div class="custom-fluid-cursor-dot"></div>
+
+  <!-- ================= FLOATING APPLE GLASS NAVIGATION ================= -->
+  <header class="site-header">
+    <nav class="nav-glass-pill" aria-label="Primary Navigation">
+      <a href="#hero" class="flex items-center gap-3 no-underline text-white">
+        <img
+          src="assets/ig/profile.jpg"
+          alt="Sai Chhaya Photography Emblem"
+          width="36"
+          height="36"
+          onerror="this.onerror=null;this.src='assets/favicon.svg';"
+          class="w-9 h-9 rounded-full object-cover border border-white/25"
+        />
+        <div class="flex flex-col leading-tight">
+          <span class="font-bold text-xs sm:text-sm tracking-[0.18em] text-zinc-100" style="font-family: var(--font-display);">SAI CHHAYA</span>
+          <span class="text-[10px] font-mono tracking-widest text-zinc-400 uppercase">Pramod Jadhav</span>
+        </div>
+      </a>
+
+      <ul class="hidden lg:flex items-center gap-7 list-none">
+        <li><a href="#destinations" class="nav-link">Destinations</a></li>
+        <li><a href="#exhibition" class="nav-link">Exhibition</a></li>
+        <li><a href="#collections" class="nav-link">Collections</a></li>
+        <li><a href="#film-reel" class="nav-link">Reel</a></li>
+        <li><a href="#faq" class="nav-link">FAQ</a></li>
+        <li><a href="#book" class="nav-link">Book</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2.5">
+        <button id="audio-toggle-btn" type="button" aria-pressed="false" class="pill-tab flex items-center gap-1.5 text-[11px] font-mono py-1.5 px-3">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 icon-active hidden text-sky-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span class="audio-text hidden sm:inline">Chimes: Off</span>
+        </button>
+
+        <a
+          href="tel:+919273232425"
+          class="hidden sm:inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono text-zinc-100 bg-white/10 hover:bg-white/20 border border-white/20 transition-all no-underline"
+        >
+          <span>+91 92732 32425</span>
+        </a>
+
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          class="lg:hidden inline-flex items-center justify-center p-2 rounded-full bg-white/5 border border-white/15 text-zinc-200"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Open navigation menu"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="mobile-nav-drawer hidden lg:hidden">
+      <ul class="flex flex-col gap-2 text-sm list-none">
+        <li><a href="#destinations" class="block py-2.5 px-3 rounded-xl hover:bg-white/5 text-zinc-200 no-underline">Goregaon • Panvel • Alibag</a></li>
+        <li><a href="#exhibition" class="block py-2.5 px-3 rounded-xl hover:bg-white/5 text-zinc-200 no-underline">Wedding Exhibition</a></li>
+        <li><a href="#collections" class="block py-2.5 px-3 rounded-xl hover:bg-white/5 text-zinc-200 no-underline">Packages &amp; Pricing</a></li>
+        <li><a href="#film-reel" class="block py-2.5 px-3 rounded-xl hover:bg-white/5 text-zinc-200 no-underline">Motion Reel</a></li>
+        <li><a href="#faq" class="block py-2.5 px-3 rounded-xl hover:bg-white/5 text-zinc-200 no-underline">FAQ</a></li>
+        <li><a href="#book" class="block py-2.5 px-3 rounded-xl bg-white/10 border border-white/20 text-white font-semibold text-center no-underline">Book Your Shoot</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ================= ACT I: MONOLITH HERO & 3D SPATIAL STAGE ================= -->
+  <section id="hero" class="hero-section">
+    <div class="max-w-6xl mx-auto w-full flex flex-col items-center text-center">
+      <div class="hero-meta-row inline-flex flex-wrap items-center justify-center gap-3 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md mb-5">
+        <span class="w-1.5 h-1.5 rounded-full bg-sky-200"></span>
+        <span class="text-[11px] font-mono uppercase tracking-[0.22em] text-zinc-300">@saichhayaphotography</span>
+        <span class="hidden sm:inline text-zinc-600">•</span>
+        <span class="hidden sm:inline text-[11px] font-mono uppercase tracking-[0.18em] text-zinc-400">Pramod Jadhav Photography</span>
+      </div>
+
+      <h1 class="hero-monolith-title">SAI CHHAYA</h1>
+
+      <p class="mt-4 text-lg sm:text-2xl text-zinc-300 font-light tracking-wide max-w-2xl" style="font-family: var(--font-editorial); font-style: italic;">
+        Maharashtrian Wedding Storytelling &amp; Cinema — Goregaon, Panvel &amp; Alibag.
+      </p>
+
+      <!-- Floating Apple Aqua Glass Showcase Frame -->
+      <div class="hero-floating-glass-stage apple-glass" data-tilt-glass>
+        <div class="glass-sheen"></div>
+        <div class="relative rounded-[24px] overflow-hidden bg-zinc-950">
+          <img
+            src="assets/ig/hd-bridal-nov04-2.jpg"
+            alt="Sai Chhaya Photography — Maharashtrian Bridal Portrait"
+            fetchpriority="high"
+            decoding="async"
+            onerror="this.onerror=null;this.src='assets/fallback-poster.svg';"
+            class="hero-stage-photo w-full object-cover object-[50%_18%]"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent"></div>
+
+          <div class="absolute inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-6 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 z-10">
+            <div class="apple-glass rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 max-w-md text-left">
+              <img
+                src="assets/ig/hd-haldi-shruti-2.jpg"
+                alt="Bride Shruti — Haldi Ceremony"
+                decoding="async"
+                onerror="this.onerror=null;this.src='assets/fallback-poster.svg';"
+                class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-cover object-top border border-white/20 shrink-0"
+              />
+              <div>
+                <p class="text-[10px] font-mono uppercase tracking-widest text-sky-200">Real Archive • Nov 2026</p>
+                <p class="text-sm sm:text-base font-medium text-white" style="font-family: var(--font-editorial);">Bride Shruti &amp; Maharashtrian Grace</p>
+                <p class="text-[11px] text-zinc-400">Starting ₹30,000 Pre-Wedding • ₹40,000 Wedding</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a href="#collections" class="apple-cta-btn text-xs sm:text-sm">
+                <span>View Packages</span>
+              </a>
+              <a href="#exhibition" class="pill-tab text-xs sm:text-sm no-underline">
+                <span>Explore 8 Works ↓</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ACT II: REAL INSTAGRAM DESTINATIONS & VERIFIED TRUST ================= -->
+  <section id="destinations" class="relative z-10 max-w-6xl mx-auto px-5 py-20 border-t border-white/[0.06]">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-5 space-y-5" data-parallax-speed="0.04">
+        <span class="text-[11px] font-mono uppercase tracking-[0.26em] text-sky-200/80 block">Mumbai &amp; Konkan Reach</span>
+        <h2 class="text-3xl sm:text-5xl font-normal text-white leading-tight" style="font-family: var(--font-editorial);">
+          Crafting Timeless Frames Across Goregaon, Panvel &amp; Alibag.
+        </h2>
+        <p class="text-sm sm:text-base text-zinc-400 font-light leading-relaxed">
+          Led by <strong class="text-zinc-200 font-medium">Pramod Jadhav</strong>, Sai Chhaya Photography documents traditional rituals, candid emotions, pre-wedding escapes, and milestone celebrations with transparent pricing and direct personal attention.
+        </p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <span class="pill-tab text-xs cursor-default">#wedding shoot</span>
+          <span class="pill-tab text-xs cursor-default">#pre-wedding</span>
+          <span class="pill-tab text-xs cursor-default">#birthdays</span>
+          <span class="pill-tab text-xs cursor-default">#outdoor shoot</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <a href="https://www.instagram.com/stories/highlights/18013087940362409/" target="_blank" rel="noopener noreferrer" class="apple-glass rounded-3xl p-4 no-underline group block" data-tilt-glass>
+          <div class="glass-sheen"></div>
+          <div class="rounded-2xl overflow-hidden h-44 mb-4 bg-zinc-900 border border-white/10">
+            <img src="assets/ig/highlight-1.jpg" alt="Goregaon Shoots" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          </div>
+          <p class="text-[10px] font-mono uppercase tracking-widest text-sky-200/80">Highlight 01</p>
+          <h3 class="text-xl text-white mt-0.5" style="font-family: var(--font-editorial);">Goregaon</h3>
+          <p class="text-xs text-zinc-400 mt-1">Mumbai Suburban &amp; Outdoor</p>
+        </a>
+
+        <a href="https://www.instagram.com/stories/highlights/18029242373098511/" target="_blank" rel="noopener noreferrer" class="apple-glass rounded-3xl p-4 no-underline group block" data-tilt-glass>
+          <div class="glass-sheen"></div>
+          <div class="rounded-2xl overflow-hidden h-44 mb-4 bg-zinc-900 border border-white/10">
+            <img src="assets/ig/highlight-2.webp" alt="Panvel Shoots" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          </div>
+          <p class="text-[10px] font-mono uppercase tracking-widest text-sky-200/80">Highlight 02</p>
+          <h3 class="text-xl text-white mt-0.5" style="font-family: var(--font-editorial);">Panvel</h3>
+          <p class="text-xs text-zinc-400 mt-1">Grand Weddings &amp; Haldi</p>
+        </a>
+
+        <a href="https://www.instagram.com/stories/highlights/18005149028206874/" target="_blank" rel="noopener noreferrer" class="apple-glass rounded-3xl p-4 no-underline group block" data-tilt-glass>
+          <div class="glass-sheen"></div>
+          <div class="rounded-2xl overflow-hidden h-44 mb-4 bg-zinc-900 border border-white/10">
+            <img src="assets/ig/highlight-3.webp" alt="Alibag Shoots" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          </div>
+          <p class="text-[10px] font-mono uppercase tracking-widest text-sky-200/80">Highlight 03</p>
+          <h3 class="text-xl text-white mt-0.5" style="font-family: var(--font-editorial);">Alibag</h3>
+          <p class="text-xs text-zinc-400 mt-1">Coastal Pre-Weddings</p>
+        </a>
+      </div>
+    </div>
+
+    <!-- Verified Studio Proof Strip (Authentic @saichhayaphotography Signals Only) -->
+    <div id="trust" class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="apple-glass rounded-2xl p-6">
+        <p class="text-[10px] font-mono uppercase tracking-widest text-sky-200 mb-2">Direct Studio Provenance</p>
+        <p class="text-lg text-white mb-1" style="font-family: var(--font-editorial);">@saichhayaphotography</p>
+        <p class="text-xs text-zinc-400 font-light">247+ active community followers on Instagram with verified real-client Haldi, Mandap, &amp; Bridal stories.</p>
+      </div>
+      <div class="apple-glass rounded-2xl p-6">
+        <p class="text-[10px] font-mono uppercase tracking-widest text-amber-200 mb-2">Verified Client Moment</p>
+        <p class="text-sm text-zinc-200 italic font-light">“Golden light, bright smiles, and the sweetest start to forever.”</p>
+        <p class="text-[11px] font-mono text-zinc-400 mt-2">Bride Shruti (@the_gaikwad_shruti) • 72 likes</p>
+      </div>
+      <div class="apple-glass rounded-2xl p-6">
+        <p class="text-[10px] font-mono uppercase tracking-widest text-sky-200 mb-2">Direct Concierge Access</p>
+        <p class="text-lg text-white mb-1" style="font-family: var(--font-editorial);">Zero Middlemen</p>
+        <p class="text-xs text-zinc-400 font-light">Speak directly with Pramod Jadhav on <a href="tel:+919273232425" class="text-zinc-200 underline">+91 92732 32425</a> for dates, travel, and custom quotes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ACT III: SCROLL-SCRUBBED MID-WORK 3D GLASS EXHIBITION ================= -->
+  <section id="exhibition" class="relative z-10 max-w-6xl mx-auto px-5 py-20 border-t border-white/[0.06]">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-[11px] font-mono uppercase tracking-[0.26em] text-sky-200/80 block mb-2">Curated Instagram Works</span>
+        <h2 class="text-3xl sm:text-5xl font-normal text-white" style="font-family: var(--font-editorial);">
+          The Exhibition
+        </h2>
+      </div>
+
+      <div id="portfolio-filters" class="flex flex-wrap gap-2">
+        <button type="button" class="pill-tab active-pill" data-filter="all">All (8)</button>
+        <button type="button" class="pill-tab" data-filter="wedding">Weddings</button>
+        <button type="button" class="pill-tab" data-filter="bridal">Bridal</button>
+        <button type="button" class="pill-tab" data-filter="prewedding">Pre-Wedding</button>
+        <button type="button" class="pill-tab" data-filter="outdoor">Outdoor</button>
+      </div>
+    </div>
+
+    <div id="exhibition-list"></div>
+  </section>
+
+  <!-- ================= ACT IV: LUXURY COLLECTIONS & TRANSPARENT INVESTMENT ================= -->
+  <section id="collections" class="relative z-10 max-w-6xl mx-auto px-5 py-20 border-t border-white/[0.06]">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="text-[11px] font-mono uppercase tracking-[0.26em] text-sky-200/80 block mb-2">Investment Architecture</span>
+        <h2 class="text-3xl sm:text-5xl font-normal text-white" style="font-family: var(--font-editorial);">
+          Wedding &amp; Shoot Collections
+        </h2>
+      </div>
+      <p class="text-xs font-mono text-zinc-400">Select a collection to pre-configure your inquiry &amp; WhatsApp quote</p>
+    </div>
+
+    <div id="collections-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="collection-card apple-glass rounded-3xl p-7 flex flex-col justify-between cursor-pointer" data-collection="Pre-Wedding Escape (From ₹30,000)" data-service="Pre-Wedding Shoot" data-tilt-glass>
+        <div class="glass-sheen"></div>
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-widest text-sky-200">Tier 01 • 1 Day</span>
+          <h3 class="text-2xl text-white mt-2" style="font-family: var(--font-editorial);">Pre-Wedding Story</h3>
+          <p class="text-2xl font-mono font-bold text-white mt-3">Starting ₹30,000</p>
+          <p class="text-xs text-zinc-400 mt-2 font-light">Tailored for scenic outdoor couples shoots across Alibag beaches, Panvel hills, or Mumbai heritage sites.</p>
+          <ul class="mt-6 space-y-2.5 text-xs text-zinc-300 border-t border-white/10 pt-5 list-none">
+            <li>• Candid Photographer + Cinematographer</li>
+            <li>• 60+ Color-Graded High-Res Portraits</li>
+            <li>• 2–3 Minute Teaser Reel</li>
+            <li>• 7–10 Day Digital Vault Delivery</li>
+          </ul>
+        </div>
+        <button type="button" class="select-collection-btn pill-tab w-full mt-7 text-xs">Select Pre-Wedding</button>
+      </div>
+
+      <div class="collection-card apple-glass rounded-3xl p-7 flex flex-col justify-between cursor-pointer border-sky-200/50 bg-white/[0.08]" data-collection="Signature Wedding Day (From ₹40,000)" data-service="Wedding Shoot" data-tilt-glass>
+        <div class="glass-sheen"></div>
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-widest text-amber-200">Tier 02 • Most Booked</span>
+          <h3 class="text-2xl text-white mt-2" style="font-family: var(--font-editorial);">Signature Wedding Day</h3>
+          <p class="text-2xl font-mono font-bold text-white mt-3">Starting ₹40,000 <span class="text-xs font-normal text-zinc-400">/ day</span></p>
+          <p class="text-xs text-zinc-300 mt-2 font-light">Complete Haldi, Varmala, &amp; Reception documentation blending candid storytelling with traditional coverage.</p>
+          <ul class="mt-6 space-y-2.5 text-xs text-zinc-200 border-t border-white/10 pt-5 list-none">
+            <li>• Candid + Traditional Photo &amp; Video Crew</li>
+            <li>• 300+ Curated &amp; Retouched Stills</li>
+            <li>• Highlight Film + Full Ceremony Edit</li>
+            <li>• Optional Drone &amp; Hardbound Album</li>
+          </ul>
+        </div>
+        <button type="button" class="select-collection-btn apple-cta-btn w-full mt-7 text-xs">Select Signature Wedding</button>
+      </div>
+
+      <div class="collection-card apple-glass rounded-3xl p-7 flex flex-col justify-between cursor-pointer" data-collection="Royal Multi-Day & Destination (Custom Quote)" data-service="Wedding Shoot" data-tilt-glass>
+        <div class="glass-sheen"></div>
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-widest text-sky-200">Tier 03 • Multi-Day</span>
+          <h3 class="text-2xl text-white mt-2" style="font-family: var(--font-editorial);">Multi-Day &amp; Destination</h3>
+          <p class="text-2xl font-mono font-bold text-white mt-3">Custom Quote</p>
+          <p class="text-xs text-zinc-400 mt-2 font-light">Full 2–4 day coverage for destination weddings, Haldi-Sangeet-Mandap suites, birthdays, and family milestones.</p>
+          <ul class="mt-6 space-y-2.5 text-xs text-zinc-300 border-t border-white/10 pt-5 list-none">
+            <li>• Full Multi-Camera Unit + Aerial Drone</li>
+            <li>• Same-Day Edit Instagram Reel Option</li>
+            <li>• Premium Printed Bridal &amp; Family Album</li>
+            <li>• Mumbai, Konkan &amp; Outstation Travel</li>
+          </ul>
+        </div>
+        <button type="button" class="select-collection-btn pill-tab w-full mt-7 text-xs">Request Custom Quote</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ACT V: 60FPS MOTION REEL & GLASS TIMELINE SCRUBBER ================= -->
+  <section id="film-reel" class="relative z-10 max-w-6xl mx-auto px-5 py-20 border-t border-white/[0.06]">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="text-[11px] font-mono uppercase tracking-[0.26em] text-sky-200/80 block mb-2">Sequence Playback</span>
+        <h2 class="text-3xl sm:text-5xl font-normal text-white" style="font-family: var(--font-editorial);">
+          Animated Highlight Reel
+        </h2>
+      </div>
+      <p class="text-xs font-mono text-zinc-400">Viewport-synced dissolve across @saichhayaphotography shoots</p>
+    </div>
+
+    <div class="apple-glass rounded-[30px] p-4 sm:p-6">
+      <div class="relative rounded-2xl overflow-hidden bg-black aspect-video">
+        <canvas id="cinema-reel-canvas" width="1280" height="720" class="w-full h-full block cursor-pointer"></canvas>
+
+        <button
+          id="reel-center-play-btn"
+          type="button"
+          aria-label="Play Highlight Reel"
+          class="absolute inset-0 m-auto w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 backdrop-blur-xl flex items-center justify-center text-white transition-all duration-300"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 ml-1" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        </button>
+
+        <div class="absolute bottom-0 inset-x-0 p-4 sm:p-6 flex flex-col gap-3 bg-gradient-to-t from-black/90 via-black/45 to-transparent">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-zinc-200">
+            <div class="flex items-center gap-3">
+              <button id="reel-play-btn" type="button" aria-label="Toggle Playback" class="p-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 reel-play-icon hidden" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 reel-pause-icon" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              </button>
+              <span id="reel-chapter-title" class="text-zinc-100">Bride Shruti — Golden Haldi</span>
+            </div>
+            <span id="reel-timecode" class="text-sky-200">00:00 / 00:36</span>
+          </div>
+
+          <div id="reel-progress-bar" class="w-full h-1.5 rounded-full bg-white/20 overflow-hidden cursor-pointer" title="Click anywhere to scrub timeline">
+            <div id="reel-progress-fill" class="h-full bg-gradient-to-r from-sky-200 to-amber-200 w-0 rounded-full"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="reel-chapters" class="flex flex-wrap items-center justify-center gap-2 pt-5">
+        <button type="button" class="pill-tab reel-chapter-btn active-pill text-xs" data-slide="0">01. Haldi</button>
+        <button type="button" class="pill-tab reel-chapter-btn text-xs" data-slide="1">02. Engaged</button>
+        <button type="button" class="pill-tab reel-chapter-btn text-xs" data-slide="2">03. Mandap</button>
+        <button type="button" class="pill-tab reel-chapter-btn text-xs" data-slide="3">04. Bridal Grace</button>
+        <button type="button" class="pill-tab reel-chapter-btn text-xs" data-slide="4">05. Bride Aparna</button>
+        <button type="button" class="pill-tab reel-chapter-btn text-xs" data-slide="5">06. Dreamy Nath</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ACT VI: STUDIO FAQ (OBJECTION HANDLING) ================= -->
+  <section id="faq" class="relative z-10 max-w-4xl mx-auto px-5 py-16 border-t border-white/[0.06]">
+    <div class="text-center mb-10">
+      <span class="text-[11px] font-mono uppercase tracking-[0.26em] text-sky-200/80 block mb-2">Clarity Before Booking</span>
+      <h2 class="text-3xl sm:text-4xl font-normal text-white" style="font-family: var(--font-editorial);">Frequently Asked Questions</h2>
+    </div>
+
+    <div class="space-y-3">
+      <details class="faq-item apple-glass rounded-2xl p-5" open>
+        <summary class="flex items-center justify-between gap-4 cursor-pointer text-sm sm:text-base font-medium text-white list-none">
+          <span>Which cities do you cover beyond Goregaon, Panvel, and Alibag?</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 faq-chevron text-zinc-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <p class="text-xs sm:text-sm text-zinc-400 font-light mt-3 leading-relaxed">We actively cover Goregaon, Panvel, Alibag, Navi Mumbai, Thane, Pune, and destination weddings across Maharashtra and India. Travel &amp; stay for outstation shoots are quoted transparently upfront.</p>
+      </details>
+
+      <details class="faq-item apple-glass rounded-2xl p-5">
+        <summary class="flex items-center justify-between gap-4 cursor-pointer text-sm sm:text-base font-medium text-white list-none">
+          <span>What is the photo and wedding film delivery timeline?</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 faq-chevron text-zinc-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <p class="text-xs sm:text-sm text-zinc-400 font-light mt-3 leading-relaxed">Pre-wedding teasers &amp; highlights deliver in 7–10 days. Full edited wedding galleries deliver within 2–3 weeks, with cinematic films and printed heirloom albums finalized after your photo selection.</p>
+      </details>
+
+      <details class="faq-item apple-glass rounded-2xl p-5">
+        <summary class="flex items-center justify-between gap-4 cursor-pointer text-sm sm:text-base font-medium text-white list-none">
+          <span>How do we lock our wedding dates and what is the booking advance?</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 faq-chevron text-zinc-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <p class="text-xs sm:text-sm text-zinc-400 font-light mt-3 leading-relaxed">Dates are confirmed once your schedule is finalized with Pramod Jadhav and the booking advance is received—typically 30% to reserve the crew, 50% on event week, and 20% at final delivery.</p>
+      </details>
+
+      <details class="faq-item apple-glass rounded-2xl p-5">
+        <summary class="flex items-center justify-between gap-4 cursor-pointer text-sm sm:text-base font-medium text-white list-none">
+          <span>Do you provide drone coverage, printed albums, and raw files?</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 faq-chevron text-zinc-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <p class="text-xs sm:text-sm text-zinc-400 font-light mt-3 leading-relaxed">Yes—4K drone coverage, custom designed wedding albums, and full raw backup delivery on hard drive can be included in any wedding or multi-day collection.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= ACT VII: DIRECT BOOKING & STUDIO CONCIERGE ================= -->
+  <section id="book" class="relative z-10 max-w-6xl mx-auto px-5 py-20 border-t border-white/[0.06]">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-5 space-y-6">
+        <span class="text-[11px] font-mono uppercase tracking-[0.26em] text-sky-200/80 block">Book Your Order Now</span>
+        <h2 class="text-3xl sm:text-5xl font-normal text-white leading-tight" style="font-family: var(--font-editorial);">
+          Reserve Your Dates With Pramod Jadhav.
+        </h2>
+        <p class="text-sm text-zinc-400 font-light leading-relaxed">
+          Active selection: <span id="selected-collection-label" class="text-sky-200 font-mono">Signature Wedding Day (From ₹40,000)</span>. Pick your shoot type and city below—your WhatsApp quote updates automatically.
+        </p>
+
+        <div>
+          <p class="text-[11px] font-mono uppercase tracking-widest text-zinc-500 mb-2.5">1. Shoot Type</p>
+          <div id="service-pill-group" class="flex flex-wrap gap-2">
+            <button type="button" class="pill-tab active-pill text-xs" data-service="Wedding Shoot">Wedding Shoot</button>
+            <button type="button" class="pill-tab text-xs" data-service="Pre-Wedding Shoot">Pre-Wedding</button>
+            <button type="button" class="pill-tab text-xs" data-service="Birthday Event">Birthdays</button>
+            <button type="button" class="pill-tab text-xs" data-service="Outdoor Portrait">Outdoor Shoot</button>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-[11px] font-mono uppercase tracking-widest text-zinc-500 mb-2.5">2. Preferred Location</p>
+          <div id="city-pill-group" class="flex flex-wrap gap-2">
+            <button type="button" class="pill-tab active-pill text-xs" data-city="Goregaon">Goregaon</button>
+            <button type="button" class="pill-tab text-xs" data-city="Panvel">Panvel</button>
+            <button type="button" class="pill-tab text-xs" data-city="Alibag">Alibag</button>
+            <button type="button" class="pill-tab text-xs" data-city="Mumbai / Destination">Mumbai / Destination</button>
+          </div>
+        </div>
+
+        <div class="apple-glass rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="text-zinc-400">Primary Line:</span>
+            <a href="tel:+919273232425" class="text-white hover:text-sky-200 no-underline">+91 92732 32425</a>
+          </div>
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="text-zinc-400">Secondary Line:</span>
+            <a href="tel:+917030692425" class="text-white hover:text-sky-200 no-underline">+91 70306 92425</a>
+          </div>
+          <div class="pt-2">
+            <a id="direct-whatsapp-btn" href="https://wa.me/919273232425" target="_blank" rel="noopener noreferrer" class="apple-cta-btn w-full text-xs">
+              <span>Chat on WhatsApp Now</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 apple-glass rounded-[28px] p-6 sm:p-10">
+        <form id="vip-inquiry-form" class="space-y-5" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="form-couple-name" class="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-2">Your Name / Couple Names *</label>
+              <input type="text" id="form-couple-name" name="coupleName" class="matte-input" placeholder="e.g. Rohan &amp; Sneha" required />
+            </div>
+            <div>
+              <label for="form-phone" class="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-2">Contact Phone / WhatsApp *</label>
+              <input type="tel" id="form-phone" name="phone" class="matte-input" placeholder="+91 98XXX XXXXX" minlength="10" required />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="form-date" class="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-2">Event Date *</label>
+              <input type="date" id="form-date" name="weddingDate" class="matte-input" required />
+            </div>
+            <div>
+              <label for="form-destination" class="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-2">Venue / City *</label>
+              <input type="text" id="form-destination" name="destination" class="matte-input" value="Goregaon" placeholder="Goregaon / Panvel / Alibag" required />
+            </div>
+          </div>
+
+          <div>
+            <label for="form-story" class="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-2">Event Notes &amp; Requirements</label>
+            <textarea id="form-story" name="story" rows="3" class="matte-input resize-none" placeholder="Tell us about your Wedding, Pre-Wedding, Birthday, or Outdoor shoot dates and coverage needs..."></textarea>
+          </div>
+
+          <p id="form-error-msg" role="alert" class="hidden text-xs font-mono text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-4 py-3"></p>
+
+          <button id="form-submit-btn" type="submit" class="apple-cta-btn w-full py-3.5 text-sm">
+            <span class="submit-label">Book Shoot With Pramod Jadhav</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SPATIAL 3D GLASS LIGHTBOX MODAL ================= -->
+  <div id="glass-lightbox-modal" class="glass-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="glass-modal-content" data-lenis-prevent>
+      <div class="flex items-center justify-between gap-4 p-5 sm:p-6 border-b border-white/10">
+        <div class="flex items-center gap-3 min-w-0">
+          <span id="lightbox-counter" class="px-2.5 py-1 rounded-full bg-white/10 text-[11px] font-mono text-zinc-300 shrink-0">01 / 08</span>
+          <h3 id="lightbox-title" class="text-lg sm:text-xl text-white truncate" style="font-family: var(--font-editorial);">Work Title</h3>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="lightbox-prev-btn" type="button" aria-label="Previous Work" class="p-2 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-zinc-200 transition-colors cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button id="lightbox-next-btn" type="button" aria-label="Next Work" class="p-2 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-zinc-200 transition-colors cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button id="lightbox-close-btn" type="button" aria-label="Close Inspector" class="p-2 rounded-full bg-white/10 hover:bg-white/25 border border-white/15 text-zinc-200 transition-colors cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 p-5 sm:p-8">
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl overflow-hidden bg-zinc-950 border border-white/10">
+            <img id="lightbox-img" src="assets/fallback-poster.svg" alt="Selected Shoot" class="w-full h-auto max-h-[560px] object-contain mx-auto" />
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <p id="lightbox-location" class="text-xs font-mono text-sky-200 uppercase tracking-widest">Location • Date</p>
+            <p id="lightbox-caption" class="text-sm sm:text-base text-zinc-300 font-light leading-relaxed"></p>
+
+            <div class="apple-glass rounded-2xl p-3 flex items-center gap-3">
+              <img id="lightbox-sub-img" src="assets/fallback-poster.svg" alt="Companion study" class="w-16 h-16 rounded-xl object-cover border border-white/15 shrink-0" />
+              <div class="text-xs">
+                <p class="font-mono uppercase tracking-wider text-zinc-400">Companion Study</p>
+                <p class="text-zinc-200 mt-0.5">Sai Chhaya Curated Archive</p>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-2">Matched Color Harmony</p>
+              <div id="lightbox-palette" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-white/10">
+            <a id="lightbox-ig-link" href="https://www.instagram.com/saichhayaphotography/" target="_blank" rel="noopener noreferrer" data-track="ig_post" class="apple-cta-btn flex-1 text-xs">
+              <span>Open Original Post</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+            <a href="#book" onclick="document.getElementById('lightbox-close-btn').click()" class="pill-tab text-xs text-center no-underline flex-1 flex items-center justify-center">
+              <span>Book Similar Style</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= BOOKING CONFIRMATION MODAL ================= -->
+  <div id="inquiry-success-modal" class="glass-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="success-modal-heading">
+    <div class="glass-modal-content max-w-md text-center p-8" data-lenis-prevent>
+      <div class="w-14 h-14 rounded-full bg-white/10 border border-white/25 flex items-center justify-center mx-auto mb-4 text-sky-200">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h3 id="success-modal-heading" class="text-2xl text-white mb-2" style="font-family: var(--font-editorial);">Booking Inquiry Saved</h3>
+      <p class="text-sm text-zinc-300 mb-4 font-light">
+        Thank you, <span id="success-couple-name" class="font-semibold text-white">Guest</span>. Pramod Jadhav’s studio desk has logged your date request.
+      </p>
+      <div class="p-3 rounded-xl bg-white/5 border border-white/10 font-mono text-xs text-zinc-400 mb-5">
+        Reference: <span id="success-ref-code" class="text-white font-bold"></span>
+      </div>
+      <div class="flex flex-col gap-3">
+        <a id="success-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="apple-cta-btn w-full text-xs">
+          <span>Continue on WhatsApp (+91 92732 32425)</span>
+        </a>
+        <button id="success-modal-close" type="button" class="pill-tab w-full text-xs">
+          Return to Exhibition
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MATTE OBSIDIAN FOOTER ================= -->
+  <footer class="relative z-10 border-t border-white/[0.08] bg-[#060608] px-5 py-14">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-white/[0.06]">
+      <div class="flex items-center gap-4 text-center md:text-left">
+        <img src="assets/ig/profile.jpg" alt="Sai Chhaya Photography" width="48" height="48" decoding="async" class="w-12 h-12 rounded-full object-cover border border-white/20" />
+        <div>
+          <p class="text-sm font-bold tracking-[0.16em] text-white" style="font-family: var(--font-display);">SAI CHHAYA PHOTOGRAPHY</p>
+          <p class="text-xs text-zinc-400 mt-0.5">Pramod Jadhav • Goregaon • Panvel • Alibag</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <a
+          href="https://www.instagram.com/saichhayaphotography?evlk=dmswaTVtcGZmdDdx"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram @saichhayaphotography"
+          class="p-2.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 text-zinc-200 transition-colors"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        </a>
+        <a
+          href="https://www.youtube.com/watch?v=08XjzXEugNw"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Reference Video"
+          class="p-2.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 text-zinc-200 transition-colors"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
+        </a>
+        <a
+          href="https://wa.me/919273232425"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp +91 92732 32425"
+          class="p-2.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 text-zinc-200 transition-colors"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+        </a>
+      </div>
+
+      <div class="text-center md:text-right font-mono text-xs text-zinc-400">
+        <p class="text-zinc-300">+91 92732 32425 / +91 70306 92425</p>
+        <p id="live-mumbai-time" class="text-sky-200 mt-1">--:--:-- IST</p>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] font-mono text-zinc-500 gap-3">
+      <p>© 2026 Sai Chhaya Photography • Pramod Jadhav Photography</p>
+      <a href="#hero" class="text-zinc-400 hover:text-white no-underline">Back to Top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Core Scripts (Deferred in Order) -->
+  <script src="js/three-scene.js" defer></script>
+  <script src="js/scroll-engine.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
