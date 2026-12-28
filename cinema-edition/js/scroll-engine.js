@@ -9,6 +9,7 @@
 
   let lenisInstance = null;
   let activeTiltEl = null;
+  let liveVelocity = 0;
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function initScrollEngine() {
@@ -20,16 +21,19 @@
 
     if (typeof Lenis !== 'undefined') {
       lenisInstance = new Lenis({
-        duration: 1.25,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        lerp: 0.072,
         orientation: 'vertical',
         smoothWheel: true,
-        wheelMultiplier: 1.0,
-        touchMultiplier: 1.8
+        wheelMultiplier: 0.95,
+        touchMultiplier: 1.75
+      });
+
+      lenisInstance.on('scroll', (e) => {
+        liveVelocity = typeof e?.velocity === 'number' ? e.velocity : 0;
+        if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.update();
       });
 
       if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-        lenisInstance.on('scroll', ScrollTrigger.update);
         gsap.ticker.add((time) => lenisInstance.raf(time * 1000));
         gsap.ticker.lagSmoothing(0);
       } else {
@@ -362,6 +366,7 @@
 
   window.SaiChhayaScroll = {
     getLenis: () => lenisInstance,
+    getVelocity: () => liveVelocity,
     refreshExhibition: refreshExhibitionAnimations,
     pause: () => { if (lenisInstance) lenisInstance.stop(); },
     resume: () => { if (lenisInstance) lenisInstance.start(); },
