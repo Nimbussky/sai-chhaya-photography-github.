@@ -664,3 +664,34 @@ footer {
 ::-webkit-scrollbar-track { background: #070709; }
 ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(186, 230, 253, 0.45); }
+
+/* Accessibility: Skip Link & Keyboard Focus Rings */
+.skip-to-content {
+  position: fixed;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 200;
+  padding: 0.65rem 1.25rem;
+  border-radius: 9999px;
+  background: #0d0d10;
+  border: 1px solid rgba(186, 230, 253, 0.75);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85);
+}
+
+.skip-to-content:focus {
+  left: 1rem;
+  outline: 2px solid #bae6fd;
+  outline-offset: 2px;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid rgba(186, 230, 253, 0.85);
+  outline-offset: 3px;
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Sai Chhaya Photography",
+  "short_name": "Sai Chhaya",
+  "description": "Pramod Jadhav Photography — Wedding, Pre-Wedding, Bridal & Outdoor Photography across Goregaon, Panvel & Alibag.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070709",
+  "theme_color": "#070709",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

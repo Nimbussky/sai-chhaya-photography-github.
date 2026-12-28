@@ -13,13 +13,16 @@ const INQUIRIES_FILE = path.join(DATA_DIR, 'inquiries.json');
 const EVENTS_FILE = path.join(DATA_DIR, 'events.json');
 
 const BLOCKED_ROOT_FILES = new Set(['server.js', 'package.json', 'package-lock.json', 'vercel.json', 'readme.md']);
-const ALLOWED_EXTS = new Set(['.html', '.css', '.js', '.svg', '.jpg', '.jpeg', '.png', '.webp', '.ico', '.woff', '.woff2']);
+const ALLOWED_EXTS = new Set(['.html', '.css', '.js', '.svg', '.jpg', '.jpeg', '.png', '.webp', '.ico', '.woff', '.woff2', '.xml', '.webmanifest']);
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
@@ -240,7 +243,8 @@ const server = http.createServer((req, res) => {
   }
 
   const ext = path.extname(resolvedPath).toLowerCase();
-  if (!ALLOWED_EXTS.has(ext)) {
+  const isRobotsTxt = normRel === 'robots.txt';
+  if (!ALLOWED_EXTS.has(ext) && !isRobotsTxt) {
     res.writeHead(403, { ...SECURITY_HEADERS, 'Content-Type': 'text/plain; charset=utf-8' });
     return res.end('403 Forbidden');
   }

@@ -36,7 +36,7 @@
     }
   }
 
-  // Conditionally load Puter.js ONLY when hosted on *.puter.site (YouTube 08XjzXEugNw pattern)
+  // Conditionally load Puter.js only when hosted on *.puter.site
   function ensurePuterLoaded() {
     if (!isPuterHost || window.puter) return Promise.resolve(Boolean(window.puter));
     return new Promise((resolve) => {
@@ -194,6 +194,8 @@
   let selectedCity = 'Goregaon';
   let selectedCollection = 'Signature Wedding Day (From ₹40,000)';
   let activeLightboxIndex = 0;
+  let lastFocusedTrigger = null;
+  let lastBookingSummary = '';
 
   let audioCtx = null;
   let isSoundEnabled = false;
@@ -421,6 +423,7 @@
   }
 
   function openLightbox(workId) {
+    lastFocusedTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const idx = realWorks.findIndex((w) => w.id === workId);
     activeLightboxIndex = idx >= 0 ? idx : 0;
     const item = realWorks[activeLightboxIndex];
@@ -431,6 +434,7 @@
     if (modal) {
       modal.classList.remove('hidden');
       lockScroll();
+      document.getElementById('lightbox-close-btn')?.focus();
     }
     playGlassChime(1046, 0.28);
   }
@@ -476,6 +480,10 @@
     document.getElementById('glass-lightbox-modal')?.classList.add('hidden');
     document.getElementById('inquiry-success-modal')?.classList.add('hidden');
     unlockScroll();
+    if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+      lastFocusedTrigger.focus();
+      lastFocusedTrigger = null;
+    }
   }
 
   function setupModalController() {
@@ -975,12 +983,16 @@
           });
           const ct = resp.headers.get('content-type') || '';
           if (ct.includes('application/json')) {
-            const data = await resp.json();
-            if (!resp.ok || !data.ok) {
-              throw new Error(data.error || 'Unable to record inquiry.');
+            const data = await resp.json().catch(() => null);
+            if (resp.ok && data && data.ok && data.refCode) {
+              refId = data.refCode;
+              savedOnServer = true;
+            } else if ((resp.status === 400 || resp.status === 422 || resp.status === 429) && data && typeof data.error === 'string') {
+              throw new Error(data.error);
+            } else {
+              // Static host 404/405/501 JSON fallback -> proceed via WhatsApp concierge
+              refId = 'WA-' + Math.floor(100000 + Math.random() * 900000);
             }
-            refId = data.refCode;
-            savedOnServer = true;
           } else {
             refId = 'WA-' + Math.floor(100000 + Math.random() * 900000);
           }
@@ -988,7 +1000,7 @@
           refId = 'WA-' + Math.floor(100000 + Math.random() * 900000);
         }
       } catch (err) {
-        if (err && err.message && !err.message.includes('Failed to fetch')) {
+        if (err && typeof err.message === 'string' && err.message && !err.message.includes('Failed to fetch') && !err.message.includes('[object')) {
           showError(err.message);
           trackEvent('form_submit_err', { reason: 'validation' });
           setLoading(false);
@@ -1001,27 +1013,52 @@
       trackEvent('form_submit_ok', { refId, service: selectedService, savedOnServer });
 
       const headingEl = document.getElementById('success-modal-heading');
+      const bodyEl = document.getElementById('success-modal-body');
       const refEl = document.getElementById('success-ref-code');
-      const coupleEl = document.getElementById('success-couple-name');
       const waConfirm = document.getElementById('success-whatsapp-link');
+      const copyBtn = document.getElementById('copy-booking-btn');
 
       if (headingEl) {
         headingEl.textContent = savedOnServer ? 'Booking Inquiry Saved' : 'Ready to Send via WhatsApp';
       }
+      if (bodyEl) {
+        bodyEl.innerHTML = '';
+        const span = document.createElement('span');
+        span.className = 'font-semibold text-white';
+        span.textContent = coupleName || 'Guest';
+        if (savedOnServer) {
+          bodyEl.append('Thank you, ', span, '. Pramod Jadhav’s studio desk has logged your date request. Tap below to also notify us on WhatsApp.');
+        } else {
+          bodyEl.append('Thank you, ', span, '. Your booking brief is prepared — tap WhatsApp below to send your dates directly to Pramod Jadhav.');
+        }
+      }
       if (refEl) refEl.textContent = refId;
-      if (coupleEl) coupleEl.textContent = coupleName || 'Guest';
+
+      const msgLines = [
+        `Namaste Pramod Jadhav (Sai Chhaya Photography)!`,
+        `Ref: ${refId}`,
+        `Name: ${coupleName}`,
+        `Phone: ${phone}`,
+        `Shoot: ${selectedService} (${selectedCollection})`,
+        `Venue/City: ${destination}`,
+        `Date: ${weddingDate}`,
+        story ? `Notes: ${story}` : ''
+      ].filter(Boolean);
+      lastBookingSummary = msgLines.join('\n');
+
       if (waConfirm) {
-        const msgLines = [
-          `Namaste Pramod Jadhav (Sai Chhaya Photography)!`,
-          `Ref: ${refId}`,
-          `Name: ${coupleName}`,
-          `Phone: ${phone}`,
-          `Shoot: ${selectedService} (${selectedCollection})`,
-          `Venue/City: ${destination}`,
-          `Date: ${weddingDate}`,
-          story ? `Notes: ${story}` : ''
-        ].filter(Boolean);
         waConfirm.href = `https://wa.me/${STUDIO_WHATSAPP}?text=${encodeURIComponent(msgLines.join(' • '))}`;
+      }
+      if (copyBtn) {
+        copyBtn.textContent = 'Copy Booking Brief';
+        copyBtn.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(lastBookingSummary);
+            copyBtn.textContent = 'Copied to Clipboard ✓';
+          } catch {
+            copyBtn.textContent = `Ref ${refId} Ready`;
+          }
+        };
       }
 
       if (!prefersReducedMotion && typeof confetti !== 'undefined') {
@@ -1033,9 +1070,11 @@
         });
       }
 
+      lastFocusedTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       if (successModal) {
         successModal.classList.remove('hidden');
         lockScroll();
+        (waConfirm || document.getElementById('success-modal-close'))?.focus();
       }
 
       form.reset();
