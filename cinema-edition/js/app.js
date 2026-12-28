@@ -9,9 +9,11 @@
 
   const STUDIO_WHATSAPP = '919273232425';
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isPuterHost = typeof window !== 'undefined' && window.location.hostname.endsWith('.puter.site');
+  const hostname = typeof window !== 'undefined' ? window.location.hostname : '';
+  const isPuterHost = hostname.endsWith('.puter.site');
+  const isStaticHost = isPuterHost || /\.(vercel\.app|netlify\.app|pages\.dev|github\.io)$/i.test(hostname) || (typeof window !== 'undefined' && window.location.protocol === 'file:');
 
-  // Lightweight funnel event tracking (POST /api/event + localStorage counter)
+  // Lightweight funnel event tracking (POST /api/event on Node backend + localStorage counter)
   function trackEvent(eventName, detail = {}) {
     try {
       const key = 'scp_funnel_counts';
@@ -22,7 +24,7 @@
       // Ignore storage failures
     }
 
-    if (window.location.protocol.startsWith('http') && !isPuterHost) {
+    if (window.location.protocol.startsWith('http') && !isStaticHost) {
       try {
         const payload = JSON.stringify({ event: eventName, detail });
         if (navigator.sendBeacon) {
@@ -975,7 +977,7 @@
           } else {
             refId = 'WA-' + Math.floor(100000 + Math.random() * 900000);
           }
-        } else if (window.location.protocol.startsWith('http')) {
+        } else if (window.location.protocol.startsWith('http') && !isStaticHost) {
           const resp = await fetch('/api/inquire', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
